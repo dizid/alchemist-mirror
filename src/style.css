@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/eb-garamond/700.css";
+
+@theme {
+  /* Alchemical Palette */
+  --color-charcoal: #1a1a1a;
+  --color-parchment: #f4ecd8;
+  --color-gold: #d4af37;
+  --color-gold-dim: rgba(212, 175, 55, 0.3);
+  --color-silver: #8ba8b8;
+  --color-silver-dim: rgba(139, 168, 184, 0.3);
+  --color-copper: #b87333;
+  --color-lead: #4a4a4a;
+  --color-purple: #9b59b6;
+  --color-crimson: #8b0000;
+  --color-parchment-dark: #2a2520;
+
+  /* Typography */
+  --font-narrative: "EB Garamond", Georgia, serif;
+  --font-ui: system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Global resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-charcoal);
+  color: var(--color-parchment);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Alchemical glow utilities */
+.glow-sulfur {
+  color: var(--color-gold);
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.2));
+}
+
+.glow-mercury {
+  color: var(--color-silver);
+  text-shadow: 0 0 8px rgba(139, 168, 184, 0.4);
+  filter: drop-shadow(0 0 4px rgba(139, 168, 184, 0.2));
+}
+
+.glow-gold {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+/* Breathing animation for the star */
+@keyframes breathe {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Card swipe transition */
+@keyframes card-enter-left {
+  from { transform: translateX(-120%) rotate(-15deg); opacity: 0; }
+  to { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes card-enter-right {
+  from { transform: translateX(120%) rotate(15deg); opacity: 0; }
+  to { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes card-exit-left {
+  to { transform: translateX(-150%) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes card-exit-right {
+  to { transform: translateX(150%) rotate(30deg); opacity: 0; }
+}
+
+/* Parchment background texture */
+.bg-parchment {
+  background-color: var(--color-charcoal);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+}
